@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Hucha de 365 días</title>
+<meta name="description" content="Nuestra hucha de 365 días"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="iconos/180.png"><link rel="icon" href="iconos/192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hucha"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#ff8468">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0dc,#0c2a33);--ink:light-dark(#451230,#fff1e0);--card:light-dark(#fffdf9,#153e49);--line:light-dark(#e9c9a8,#2d6470);--soft:light-dark(#fbe3c8,#0f333d);--act:light-dark(#08717c,#ffb35c);--on:light-dark(#fff,#3a1420);--co:#ff7a5c;--sea:light-dark(#12a3a8,#0f6d7c);
+--s1:light-dark(#ff8468,#0b2140);--s2:light-dark(#ffb27a,#2c4a68);--s3:light-dark(#ffe1a3,#e08a72);--sun:light-dark(#fff3c4,#fdf3d8);--sand:light-dark(#fbd9a2,#7d6a5c);--sh:0 10px 26px light-dark(#a7502a2e,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:860px;margin:auto;padding:0 16px}main{padding-bottom:130px}
+h1,h2,b,.n{font-family:Fredoka,Nunito,sans-serif;line-height:1.1}
+h1{font-size:20px;font-weight:600;margin:0}h2{font-size:26px;font-weight:600;margin:0 0 6px}p{margin:0}
+.card{background:var(--card);border-radius:28px;padding:20px 18px;margin-top:18px;box-shadow:var(--sh)}
+button,input,select{font:800 16px Nunito,system-ui,sans-serif;color:inherit;min-height:46px;border-radius:23px}
+button{cursor:pointer;border:0;padding:0 20px;background:var(--act);color:var(--on);transition:transform .12s}button:active{transform:scale(.95)}
+button.soft{background:var(--soft);color:inherit}button:disabled{opacity:.55;cursor:default}
+input,select{border:2px solid var(--line);background:var(--bg)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.hero{position:relative;height:calc(500px + env(safe-area-inset-top,0px));overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 38%,var(--s3) 66%);text-align:center}
+.hero>*{position:absolute}
+.sun{left:50%;bottom:92px;width:210px;height:210px;margin-left:-105px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px #fff3,0 0 0 40px #fff2}
+.cl{width:120px;fill:#fff;opacity:.6}.c1{left:2%;top:206px}.c2{right:3%;top:176px;width:92px}
+.sea{left:0;right:0;bottom:70px;height:102px;background:linear-gradient(light-dark(#5fd0c5,#2a8a96),var(--sea))}
+.gl{left:50%;bottom:78px;width:280px;margin-left:-140px;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.6}
+.boat{left:8%;bottom:160px;width:58px;animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(4px) rotate(3deg)}}
+.sand{left:-10%;right:-10%;bottom:-60px;height:160px;border-radius:50% 50% 0 0/60px 60px 0 0;background:var(--sand);border-top:7px solid #fffc}
+.palm{right:max(-34px,calc(50% - 400px));bottom:52px;width:170px}
+.tx{left:0;right:0;top:calc(18px + env(safe-area-inset-top,0px))}
+#total{font-size:clamp(58px,17vw,92px);font-weight:700;white-space:nowrap;letter-spacing:-.02em;margin-top:8px}
+#pig{left:50%;bottom:16px;width:290px;margin-left:-150px;overflow:visible}
+#lvl{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+#coin{opacity:0}.drop #coin{animation:drop .75s ease-in}.drop #all{animation:hop .4s .6s}
+@keyframes drop{0%{opacity:1;transform:translateY(-120px)}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(26px)}}
+@keyframes hop{40%{transform:translateY(-9px)}}
+#note{margin-top:18px;padding:12px 18px;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+</style>
+<div id="v0">
+<div class="hero">
+<div class="sun"></div>
+<svg class="cl c1" viewBox="0 0 120 44"><path d="M20 44a18 18 0 0 1 2-36 26 26 0 0 1 46 4 17 17 0 0 1 26 9 12 12 0 0 1 6 23z"/></svg>
+<svg class="cl c2" viewBox="0 0 120 44"><path d="M20 44a18 18 0 0 1 2-36 26 26 0 0 1 46 4 17 17 0 0 1 26 9 12 12 0 0 1 6 23z"/></svg>
+<div class="sea"></div>
+<svg class="gl" viewBox="0 0 280 90"><path d="M70 8h140M96 24h30M150 24h66M40 42h50M176 42h30M20 62h36M214 62h46"/></svg>
+<svg class="boat" viewBox="0 0 60 60"><path d="M29 4v38H8z" fill="#fff"/><path d="M33 12v30h19z" fill="#ffd9c4"/><path d="M4 45h52l-8 12H13z" fill="#d9473a"/></svg>
+<svg class="palm" viewBox="0 0 170 260"><path d="M104 256q-18-90 0-176l12 3q-10 86 10 173z" fill="#8a4b32"/><path d="M116 83q-10 86 10 173h-9q-16-88-9-174z" fill="#6d3626"/><g fill="#0f7f63"><path d="M110 82Q60 30 6 66q58-8 104 16z"/><path d="M110 82Q88 14 36 10q46 20 74 72z"/><path d="M110 82Q70 82 40 132q30-36 70-50z"/></g><g fill="#17a67a"><path d="M110 82Q118 16 166 14q-36 22-56 68z"/><path d="M110 82q40-34 60-10-36-6-60 10z"/><path d="M110 82q42 6 50 56-20-38-50-56z"/></g><circle cx="104" cy="88" r="8" fill="#5a2a1c"/><circle cx="118" cy="91" r="8" fill="#743a28"/></svg>
+<div class="sand"></div>
+<svg id="pig" viewBox="0 0 300 240" role="img" aria-label="Cerdito de cristal que se llena con lo ahorrado">
+<defs><clipPath id="bd"><ellipse cx="142" cy="132" rx="100" ry="76"/></clipPath>
+<radialGradient id="gb" cx=".35" cy=".25" r=".85"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#ffb3c4" stop-opacity=".45"/><stop offset="1" stop-color="#f0608a" stop-opacity=".75"/></radialGradient>
+<linearGradient id="gp" x2="0" y2="1"><stop stop-color="#ff9fb6"/><stop offset="1" stop-color="#e85a83"/></linearGradient>
+<linearGradient id="gg" x2="0" y2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#e59a1c"/></linearGradient>
+<g id="k"><circle r="15" fill="#c97a10"/><circle r="15" cy="-2" fill="url(#gg)"/><circle r="10.5" cy="-2" fill="none" stroke="#fff3b8" stroke-width="2"/></g></defs>
+<ellipse cx="150" cy="226" rx="116" ry="11" fill="#7a3a20" opacity=".28"/>
+<g id="coin"><g transform="translate(140 40)"><use href="#k"/></g></g>
+<g id="all">
+<path d="M44 116c-24 4-30-22-13-27 13-3 16 13 5 15" fill="none" stroke="#ee7093" stroke-width="8" stroke-linecap="round"/>
+<path d="M76 186h36v32a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8zM170 186h36v32a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z" fill="url(#gp)"/>
+<ellipse cx="142" cy="132" rx="100" ry="76" fill="#fff" opacity=".85"/>
+<g clip-path="url(#bd)"><g id="lvl" style="transform:translateY(152px)"><path d="M30 66q28-12 56 0t56 0 56 0 56 0v170H30z" fill="#eda727"/>
+<g id="heap"></g></g></g>
+<ellipse cx="142" cy="132" rx="100" ry="76" fill="url(#gb)" stroke="#ee6f93" stroke-width="5"/>
+<path d="M64 104q14-34 52-42" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".9"/><circle cx="58" cy="126" r="6" fill="#fff" opacity=".9"/>
+<rect x="110" y="50" width="60" height="12" rx="6" fill="#7c1f3f"/>
+<path d="M178 70l4-40q27 4 38 38z" fill="url(#gp)"/><path d="M188 62l3-20q13 5 18 20z" fill="#ffc7d4"/>
+<rect x="224" y="112" width="46" height="50" rx="21" fill="url(#gp)"/><ellipse cx="240" cy="137" rx="4.5" ry="7" fill="#8c2347"/><ellipse cx="256" cy="137" rx="4.5" ry="7" fill="#8c2347"/>
+<path d="M160 100h76" stroke="#2a1020" stroke-width="7" stroke-linecap="round"/><path d="M164 101h34v10a17 17 0 0 1-34 0zM206 101h30v10a15 15 0 0 1-30 0z" fill="#2a1020"/><path d="M170 106l10 0-8 10zM212 106h9l-7 9z" fill="#ff9d6e"/>
+<path d="M196 162q12 12 26 4" fill="none" stroke="#8c2347" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
+<div class="tx"><h1>Hucha de 365 días</h1><p class="n" id="total">0,00 €</p><p>ahorrados entre los dos, <span id="goal">de 1335,90 €</span></p></div>
+</div>
+
+<style>
+#who{display:grid;gap:14px;margin-top:-14px;position:relative}
+#who div{display:flex;gap:10px;align-items:baseline}#who b{font-size:21px;font-weight:600;margin-right:auto;overflow-wrap:anywhere}#who span{white-space:nowrap}
+#who p{height:16px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:6px}#who i{display:block;height:100%;min-width:0;border-radius:8px;background:linear-gradient(#ff9a7c,#f3603f)}
+#who section+section i{background:linear-gradient(#3cc7c2,#0c8b94)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;font-size:14px;line-height:1.25;text-align:center}
+.facts div{padding:14px 6px;border-radius:22px;background:var(--co);color:#3d0d1e}.facts div+div{background:#ffc861}.facts div+div+div{background:#5fd0c5}
+.facts b{display:block;font-size:23px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+</style>
+<div class="in">
+<div id="who" class="card"></div>
+<p id="note" role="status">Cargando la hucha…</p>
+<div class="facts"><div><b id="cnt">0</b>monedas tuyas de 365</div><div><b id="day">0,00 €</b>has metido hoy</div><div><b id="avg">1,83 €</b>de media cada una que te queda</div></div>
+
+<style>
+#pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#pick span{display:flex;align-items:center;gap:6px}#pick button{flex:1 0 auto}
+#max{width:88px;padding:0 14px;text-align:right}
+#err{margin-top:10px}
+#sug{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:24px;background:var(--soft)}
+#sug button{padding:0 16px}#sug b{font-size:32px;font-weight:700;margin-right:auto}#sug .soft{background:var(--card)}
+</style>
+<div class="card"><h2>¿Cuánto puedes hoy?</h2>
+<form id="pick"><label for="max">Como mucho</label><span><input id="max" inputmode="decimal" autocomplete="off" value="1,50"> €</span><button>Elige por mí</button></form>
+<p id="err" role="alert" hidden></p>
+<div id="sug" hidden><b id="sv"></b><button id="put" type="button">Meterla</button><button id="again" class="soft" type="button">Otra</button></div></div>
+
+<style>
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 4px;padding:4px;border-radius:24px;background:var(--soft)}
+#tabs button{padding:6px 2px;background:none;color:inherit;border-radius:20px;font-size:14px;line-height:1.2}
+#tabs button[aria-pressed=true]{background:var(--act);color:var(--on)}#tabs small{display:block;font-size:13px;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:9px}
+#grid button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font:600 15px Fredoka,Nunito,sans-serif;box-shadow:inset 0 3px 5px light-dark(#a8642e4d,#0007),inset 0 -2px 0 light-dark(#fff,#2d6470);opacity:1}
+#grid .on{--r:#d18a12;--a:#ffe685;--z:#f0ae2b;color:#4a2600;background:radial-gradient(circle at 34% 28%,#fff9,#fff0 38%),radial-gradient(circle,var(--z) 0 58%,var(--a) 60% 66%,var(--r2,var(--z)) 68%);box-shadow:0 4px 0 var(--r),0 8px 12px #0003}
+#grid .cu.on{--r:#96431c;--a:#ffc9a2;--z:#e08b58;color:#3a1303}
+#grid .b1.on{--r:#c07f12;--a:#fff;--z:#dfe3e6;--r2:#f5b93a;color:#33291a}
+#grid .b2.on{--r:#8f989f;--a:#fff2b0;--z:#f7c244;--r2:#d5dade;color:#402400}
+#grid .pop{animation:pop .45s}@keyframes pop{0%{transform:scale(.5) rotateY(180deg)}60%{transform:scale(1.22)}}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--act)}
+</style>
+<div class="card"><h2>Tus monedas</h2><p>Toca una para meterla. Si la tocas otra vez, la sacas.</p>
+<div id="tabs"></div><label class="chk"><input type="checkbox" id="free"> Ver solo las que faltan</label>
+<div id="grid"></div><p id="none" hidden>Este grupo ya está completo.</p></div>
+</div></div>
+
+<style>
+.band{padding:calc(34px + env(safe-area-inset-top,0px)) 0 52px;margin-bottom:-36px;background:linear-gradient(var(--s1),var(--s2))}.band h2{font-size:38px}.band p{font-size:17px}
+#idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+#idea label{font-size:14px;font-weight:800}#idea .w{grid-column:1/-1}
+#idea input,#idea select{display:block;width:100%;margin-top:4px;padding:0 14px}
+#ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 18px}
+#ideas .h{display:flex;gap:12px;align-items:center}#ideas .h b{font-size:20px;font-weight:600;margin-right:auto;overflow-wrap:anywhere}#ideas .h .n{flex:none;font-size:21px;font-weight:700;white-space:nowrap}
+.ic{flex:none;width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:var(--c)}.ic svg{width:30px;fill:#fff}
+#ideas .bar{height:14px;border-radius:7px;background:var(--soft);margin:14px 0 6px;overflow:hidden}#ideas .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ffd65c,#f0a020)}
+#ideas p{font-size:14px;margin-top:8px}#ideas .done{opacity:.75}#ideas .done .h b{text-decoration:line-through}
+#ideas .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#ideas .a button{padding:0 15px;font-size:14px}
+</style>
+<div id="v1" hidden><div class="band"><div class="in"><h2>Para gastarlo</h2><p id="cash"></p></div></div>
+<div class="in">
+<form id="idea" class="card"><label class="w">¿Qué os apetece?<input id="iname" maxlength="80" autocomplete="off" placeholder="Por ejemplo, cena italiana"></label>
+<label>Tipo<select id="icat"><option>Viaje<option>Comida<option>Plan<option>Capricho<option>Otro</select></label>
+<label>Precio en €<input id="iprice" inputmode="decimal" autocomplete="off" placeholder="Opcional"></label>
+<p id="ierr" class="w" role="alert" hidden></p>
+<button id="iadd" class="w">Añadir idea</button><button id="icancel" class="soft w" type="button" hidden>Cancelar cambios</button></form>
+<ul id="ideas"></ul></div></div>
+
+<style>
+#log{list-style:none;margin:0;padding:0}
+#log li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px solid var(--soft)}#log li:last-child{border:0}
+#log div{margin-right:auto}#log b{font-size:20px;font-weight:600;display:block;white-space:nowrap}#log small{display:block;font-size:13px;line-height:1.2}
+#log input{padding:0 8px;width:138px;flex:none;font-size:16px}#log button{padding:0 12px;flex:none;font-size:14px}
+</style>
+<div id="v2" hidden><div class="band"><div class="in"><h2>Historial</h2><p>Todo lo que habéis ido metiendo</p></div></div>
+<div class="in"><div class="card">
+<p id="empty">Aquí saldrá cada moneda que metáis, con su fecha y quién la metió. Si un día se te olvida apuntarla, podrás cambiarla.</p>
+<ul id="log"></ul><button id="more" class="soft" type="button" hidden>Ver todo</button></div></div></div>
+
+<style>
+.fx{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.fx input[type=text]{flex:1 1 150px;padding:0 14px}
+#login{position:fixed;inset:0;z-index:5;overflow:auto;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;background:linear-gradient(var(--s1),var(--s2) 45%,var(--s3))}
+#login form{width:100%;max-width:400px;display:grid;gap:14px;margin:0}#login label{font-size:14px;font-weight:800}
+#login input{display:block;width:100%;margin-top:4px;padding:0 14px}#login img{width:96px;border-radius:24px;justify-self:center}#login h2{text-align:center;margin:0}
+</style>
+<div id="v3" hidden><div class="band"><div class="in"><h2>Ajustes</h2><p id="quien"></p></div></div>
+<div class="in">
+<div class="card"><h2>Avisos diarios</h2><p id="avt">Comprobando…</p><div class="fx"><button id="avon" type="button" hidden>Activar avisos</button><button id="avoff" class="soft" type="button" hidden>Desactivar</button></div></div>
+<form id="fnom" class="card"><h2>Tu nombre</h2><label for="nom">Así te ve la otra persona</label><div class="fx"><input type="text" id="nom" maxlength="30" autocomplete="given-name"><button>Guardar</button></div></form>
+<div class="card"><h2>Traer la hucha antigua</h2><p>Elige el archivo hucha-datos.json. Sus monedas se añadirán a las tuyas.</p><div class="fx"><input type="file" id="imp" accept=".json,application/json" hidden><button id="impb" class="soft" type="button">Elegir archivo</button></div><p id="impt" role="status"></p></div>
+<div class="fx"><button id="bye" class="soft" type="button">Cerrar sesión</button></div>
+</div></div>
+</main>
+<div id="login" hidden>
+<form id="flog" class="card"><img src="iconos/192.png" alt=""><h2>Hucha de 365 días</h2>
+<p id="inst" hidden>En iPhone, instálala antes de entrar: en Safari, toca Compartir, luego "Añadir a pantalla de inicio", y ábrela desde su icono.</p>
+<label>Correo<input id="mail" type="email" autocomplete="username" autocapitalize="none" required></label>
+<label>Contraseña<input id="pw" type="password" autocomplete="current-password" required></label>
+<p id="lerr" role="alert" hidden></p><button id="lgo">Entrar</button><button id="lost" class="soft" type="button">He olvidado la contraseña</button></form>
+</div>
+
+<style>
+nav{position:fixed;z-index:2;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px;border-radius:30px;background:#451230;box-shadow:0 10px 26px #0006}
+nav button{display:grid;justify-items:center;gap:1px;padding:7px 4px;border-radius:24px;background:none;color:#ffe3cf;font-size:14px;line-height:1.2}nav svg{width:24px;height:24px;fill:currentColor}
+nav [aria-current=page]{background:#ffc861;color:#451230}
+#toast{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:28px;background:#fffdf9;color:#451230;font-weight:800;box-shadow:0 10px 26px #0005;animation:up .25s}@keyframes up{from{transform:translateY(20px);opacity:0}}
+</style>
+<nav><button type="button" id="n0"><svg viewBox="0 0 24 24"><path d="M12 5c-5 0-9 3-9 7 0 2 1 4 3 5v3h3v-2h6v2h3v-3l2-3h2v-4h-2l-1-2V5l-3 1c-1-.700-3-1-4-1zM9 8h5v1.500H9z"/></svg>Hucha</button><button type="button" id="n1"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg>Ideas</button><button type="button" id="n2"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.500 5v4.500l3.500 2-1.200 2-4.800-2.800V7z"/></svg>Historial</button><button type="button" id="n3"><svg viewBox="0 0 24 24"><path d="M12 2a6.500 6.500 0 0 0-6.500 6.500V14L3.500 17v1h17v-1l-2-3V8.500A6.500 6.500 0 0 0 12 2zM9.500 19.500a2.500 2.500 0 0 0 5 0z"/></svg>Ajustes</button></nav>
+<div id="toast" role="status" hidden><span></span></div>
+
+<script>{
+const $=i=>document.getElementById(i),eur=c=>(c/100).toFixed(2).replace('.',',')+'\u00a0€';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const R=[[1,100,'Hasta 1 €'],[101,200,'1 a 2 €'],[201,300,'2 a 3 €'],[301,365,'Más de 3']];
+const key=c=>'c'+String(c).padStart(3,'0');
+let got=new Map(),oth=[],ideas=new Map(),names={},me='yo',user=null,ed='',icol=null,col=null,mem=false,ready=false,tab=0,sug=0,all=false,tt=0;
+const chain={};
+
+$('tabs').innerHTML=R.map((r,i)=>`<button type="button" id="t${i}">${r[2]}<small></small></button>`).join('');
+$('grid').innerHTML=Array.from({length:365},(_,i)=>`<button type="button" data-c="${i+1}"${i<99?' class="cu"':i>=300?' class="b2"':i>=200?' class="b1"':''}>${((i+1)/100).toFixed(2).replace('.',',')}</button>`).join('');
+$('heap').innerHTML=Array.from({length:42},(_,i)=>`<use href="#k" x="${46+(i%7)*32+(i/7&1)*14}" y="${74+(i/7|0)*26+(i%3)*4}"/>`).join('');
+let view=0;
+const go=v=>{view=v;[0,1,2,3].forEach(i=>{$('v'+i).hidden=i!==v;i===v?$('n'+i).setAttribute('aria-current','page'):$('n'+i).removeAttribute('aria-current')})};
+[0,1,2,3].forEach(i=>$('n'+i).onclick=()=>{go(i);scrollTo(0,0)});
+const play=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c);setTimeout(()=>e.classList.remove(c),1100)};
+const IC={Viaje:['#12a3a8','M21 15v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V8l-8 5v2l8-2.500V18l-2 1.500V21l3.500-1 3.500 1v-1.500L13 18v-5.500z'],Comida:['#f3603f','M7 2v7H6V2H4v7a3.500 3.500 0 0 0 2.500 3.300V22h2V12.300A3.500 3.500 0 0 0 11 9V2H9v7H8V2zM15 2c-2 2-2.500 6-2 11h2v9h2V2z'],Plan:['#d98a00','M12 2l3 6.500 7 .800-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.800z'],Capricho:['#d8407a','M20 7h-2.500A3 3 0 0 0 12 4a3 3 0 0 0-5.500 3H4v5h7V7h2v5h7zM5 13.500V21h6v-7.500zM13 13.500V21h6v-7.500z'],Otro:['#7a4a5e','M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z']};
+const coins=[...$('grid').children];
+
+function draw(){
+  let sum=0,day=0;const t=today();
+  for(const [c,v] of got){sum+=c;if(v.d===t)day+=c}
+  const left=365-got.size,P=new Map([[me,[sum,got.size]]]);
+  for(const v of oth){const p=P.get(v.u)||[0,0];p[0]+=v.c;p[1]++;P.set(v.u,p)}
+  let tot=0;for(const p of P.values())tot+=p[0];
+  const goal=66795*Math.max(2,P.size),rows=[...P];if(rows.length<2)rows.push([null,[0,0]]);
+  $('total').textContent=eur(tot);$('goal').textContent='de '+eur(goal);
+  $('who').replaceChildren(...rows.map(([u,[m,n]])=>{const d=el('section'),h=el('div'),p=el('p'),i=el('i');
+    i.style.width=m/667.95+'%';p.append(i);h.append(el('b','',u===null?'La otra persona':who(u)),el('span','',eur(m)+' · '+n+' de 365'));d.append(h,p);return d}));
+  $('cnt').textContent=got.size;$('day').textContent=eur(day);
+  $('avg').textContent=left?eur(Math.round((66795-sum)/left)):'¡Llena!';
+  $('lvl').style.transform=`translateY(${tot?110*(1-tot/goal):152}px)`;
+  const [a,b]=R[tab],free=$('free').checked;let shown=0;
+  coins.forEach((e,i)=>{const c=i+1,on=got.has(c),h=c<a||c>b||(free&&on);
+    e.hidden=h;if(!h)shown++;e.classList.toggle('on',on);e.disabled=!ready;
+    e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',eur(c)+(on?', metida':', falta'))});
+  $('none').hidden=shown>0;
+  R.forEach((r,i)=>{let n=0;for(const c of got.keys())if(c>=r[0]&&c<=r[1])n++;
+    $('t'+i).setAttribute('aria-pressed',i===tab);$('t'+i).lastChild.textContent=n+'/'+(r[1]-r[0]+1)});
+  drawIdeas(tot);
+  if(sug&&got.has(sug))sug=0;
+  $('sug').hidden=!sug;$('sv').textContent=sug?eur(sug):'';$('put').disabled=!ready;
+  // no se redibuja el historial mientras se edita una fecha
+  if($('log').contains(document.activeElement)&&document.activeElement.type==='date')return;
+  drawLog();
+}
+function drawLog(){
+  const L=[...got,...oth.map(v=>[v.c,v])].sort((x,y)=>x[1].d<y[1].d?1:x[1].d>y[1].d?-1:(y[1].t||0)-(x[1].t||0));
+  $('empty').hidden=L.length>0;$('more').hidden=all||L.length<=10;
+  $('log').replaceChildren(...(all?L:L.slice(0,10)).map(([c,v])=>{
+    const li=document.createElement('li'),w=document.createElement('div'),b=document.createElement('b'),q=document.createElement('small'),i=document.createElement('input'),x=document.createElement('button');
+    b.textContent=eur(c);q.textContent=who(v.u);w.append(b,q);i.type='date';i.disabled=x.disabled=!ready;i.value=v.d;i.max=today();i.id='d'+c;i.setAttribute('aria-label','Fecha de '+eur(c));
+    i.onblur=()=>{const o=got.get(c);if(o&&i.value&&i.value!==o.d)save(c,{...o,d:i.value});else setTimeout(draw)};
+    x.type='button';x.className='soft';x.textContent='Quitar';x.onclick=()=>toggle(c);
+    if(v.u!==me&&!mem){li.append(w,el('span','',v.d.split('-').reverse().join('/')));return li}
+    li.append(w,i,x);return li}));
+}
+const who=u=>!u?'':u===me?'Tú':names[u]||'Otra persona';
+function learn(){}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function drawIdeas(sum){
+  let out=0;for(const v of ideas.values())if(v.done)out+=v.p;
+  const cash=sum-out,likes=v=>Object.values(v.h||{}).filter(x=>x===true).length;
+  $('cash').textContent=ideas.size?`Disponible: ${eur(cash)}`+(out?` (ya habéis gastado ${eur(out)})`:''):'Apuntad lo que os apetezca hacer con el dinero.';
+  $('iadd').disabled=!ready;$('iadd').textContent=ed?'Guardar cambios':'Añadir idea';$('icancel').hidden=!ed;
+  const L=[...ideas].sort((x,y)=>(x[1].done-y[1].done)||(likes(y[1])-likes(x[1]))||(y[1].t-x[1].t));
+  $('ideas').replaceChildren(...L.map(([id,v])=>{
+    const li=el('li','card'+(v.done?' done':'')),h=el('div','h'),a=el('div','a'),mine=v.h?.[me]===true,n=likes(v);
+    const ic=el('span','ic'),K=IC[v.k]||IC.Otro;ic.style.setProperty('--c',K[0]);ic.innerHTML=`<svg viewBox="0 0 24 24"><path d="${K[1]}"/></svg>`;h.append(ic,el('b','',v.n));if(v.p)h.append(el('span','n',eur(v.p)));li.append(h);
+    let t=v.k+(v.u?' · '+who(v.u):'');
+    if(v.done)t+=' · Hecho';
+    else if(v.p){const bar=el('div','bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,cash/v.p*100))+'%';bar.append(i);li.append(bar);
+      t+=cash>=v.p?' · Ya os llega':' · Faltan '+eur(v.p-cash)}
+    li.append(el('p','',t));
+    const B=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.disabled=!ready;b.onclick=f;a.append(b);return b};
+    if(!v.done)B('Me apetece'+(n?' · '+n:''),()=>patch(id,{h:{[me]:!mine}}),mine?'':'soft').setAttribute('aria-pressed',mine);
+    B(v.done?'No está hecho':'Hecho',()=>patch(id,{done:!v.done}),'soft');
+    if(!v.done)B('Editar',()=>{ed=id;$('iname').value=v.n;$('icat').value=v.k;$('iprice').value=v.p?(v.p/100).toFixed(2).replace('.',','):'';draw();scrollTo(0,0);$('iname').focus()},'soft');
+    const del=B('Borrar',()=>{if(!del.dataset.s){del.dataset.s=1;del.textContent='¿Borrar seguro?';return}if(ed===id)endEdit();putIdea(id,null)},'soft');
+    li.append(a);return li}));
+}
+const endEdit=()=>{ed='';$('iname').value=$('iprice').value='';$('ierr').hidden=true};
+function write(k,run,msg){
+  chain[k]=(chain[k]||Promise.resolve()).then(()=>run().catch(e=>{
+    if(e?.code!=='unavailable')throw e;return new Promise(r=>setTimeout(r,600+Math.random()*600)).then(run)}))
+    .catch(()=>say(msg));
+}
+function putIdea(id,v){
+  if(mem){v?ideas.set(id,v):ideas.delete(id);draw();return}
+  write(id,()=>v?icol.doc(id).set(v):icol.doc(id).delete(),'No se ha podido guardar la idea. Prueba otra vez.');
+}
+function patch(id,p){
+  if(mem){const v=ideas.get(id);ideas.set(id,{...v,...p,h:{...v.h,...p.h}});draw();return}
+  write(id,()=>icol.doc(id).update(p),'No se ha podido guardar el cambio. Prueba otra vez.');
+}
+$('icancel').onclick=()=>{endEdit();draw()};
+$('idea').onsubmit=e=>{e.preventDefault();if(!ready)return;
+  const n=$('iname').value.trim(),q=$('iprice').value.trim().replace(',','.'),p=q?Math.round(Number(q)*100):0,er=$('ierr');
+  er.hidden=!!n&&p>=0&&p<1e8;
+  if(!er.hidden){er.textContent=n?'El precio tiene que ser un número, por ejemplo 35 o 12,50.':'Escribe la idea antes de añadirla.';return}
+  if(ed&&ideas.has(ed))patch(ed,{n,k:$('icat').value,p});
+  else putIdea('i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),{n,k:$('icat').value,p,u:me,t:Date.now(),done:false,h:{[me]:true}});
+  endEdit();draw();
+};
+function say(m){$('toast').hidden=false;$('toast').firstChild.textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+// guarda (v) o borra (null) una moneda; una escritura cada vez por moneda
+function save(c,v){
+  if(mem){v?got.set(c,v):got.delete(c);draw();return}
+  const k=got.get(c)?.id||me+'.'+key(c);if(v){v={...v};delete v.id}write(k,()=>v?col.doc(k).set(v):col.doc(k).delete(),'No se ha podido guardar '+eur(c)+'. Prueba otra vez.');
+}
+function toggle(c){
+  if(!ready)return;const o=got.get(c);
+  if(o)save(c,null);
+  else{save(c,{c,d:today(),t:Date.now(),u:me});play(coins[c-1],'pop');play($('pig'),'drop')}
+}
+function choose(){
+  const m=Math.round(parseFloat($('max').value.replace(',','.'))*100),e=$('err');e.hidden=true;
+  let f=[];for(let c=1;c<=Math.min(365,m||0);c++)if(!got.has(c))f.push(c);
+  if(f.length>1)f=f.filter(c=>c!==sug);
+  if(!f.length){sug=0;e.hidden=false;e.textContent=m>0?'No te queda ninguna moneda de '+eur(m)+' o menos. Sube un poco el tope.':'Escribe una cantidad, por ejemplo 1,50.'}
+  else sug=f[Math.floor(Math.random()*f.length)];
+  draw();
+}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)toggle(+b.dataset.c)};
+R.forEach((r,i)=>$('t'+i).onclick=()=>{tab=i;draw()});
+$('free').onchange=draw;$('more').onclick=()=>{all=true;drawLog()};
+$('pick').onsubmit=e=>{e.preventDefault();choose()};$('again').onclick=choose;
+$('put').onclick=()=>{const c=sug;sug=0;toggle(c);draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+
+const note=m=>{$('note').hidden=!m;$('note').textContent=m||''};
+
+let D=null;
+const enIcono=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const esIphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function connect(){
+  try{D=await import('./datos.js')}catch{return note('No se ha podido cargar la hucha. Revisa tu conexión y vuelve a abrirla.')}
+  if(!D.configurada)return note('Falta rellenar el archivo config.js con los datos de tu proyecto de Firebase.');
+  D.alFallar(e=>say(e?.code==='permission-denied'?'No se ha guardado: tu correo no está en las reglas de la hucha.':'No se ha podido guardar. Prueba otra vez.'));
+  let dentro=false;
+  D.sesion(u=>{
+    if(u){$('login').hidden=true;if(!dentro){dentro=true;abrir(u)}}
+    else if(dentro)location.reload();
+    else{note('');$('login').hidden=false;$('inst').hidden=enIcono||!esIphone}
+  });
+}
+function abrir(u){
+  me=u.uid;$('quien').textContent='Has entrado como '+(u.email||'');
+  const timer=setTimeout(()=>note('Está tardando en cargar. Revisa tu conexión; en cuanto responda, saldrán tus monedas.'),10000);
+  col=D.coleccion('monedas');icol=D.coleccion('ideas');
+  let a=false,b=false;
+  const ok=()=>{if(a&&b){clearTimeout(timer);ready=true;note('')}};
+  const bad=e=>{clearTimeout(timer);ready=a=b=false;draw();
+    note(e?.code==='permission-denied'?'Tu correo no tiene permiso para ver esta hucha. Revisa los correos en las reglas de Firebase.':'Se ha perdido la conexión con la hucha. Cierra la app y vuelve a abrirla.')};
+  col.onSnapshot(s=>{
+    const g=new Map(),o=[];for(const d of s.docs){const v=d.data();if(!Number.isInteger(v?.c)||v.c<1||v.c>365)continue;
+      const x={c:v.c,d:String(v.d||''),t:+v.t||0,u:String(v.u||''),id:d.id};x.u===me?g.set(v.c,x):o.push(x)}
+    got=g;oth=o;if(!s.metadata.fromCache){a=true;ok()}draw();
+  },bad);
+  icol.onSnapshot(s=>{
+    const g=new Map();for(const d of s.docs){const v=d.data();if(v?.n)g.set(d.id,{n:String(v.n),k:String(v.k||'Otro'),p:+v.p||0,u:String(v.u||''),t:+v.t||0,done:v.done===true,h:v.h||{}})}
+    ideas=g;if(!s.metadata.fromCache){b=true;ok()}draw();
+  },bad);
+  D.coleccion('gente').onSnapshot(s=>{
+    for(const d of s.docs)names[d.id]=String(d.data()?.n||'');
+    if(document.activeElement!==$('nom'))$('nom').value=names[me]||'';draw();
+  },()=>{});
+  D.documento('publico','push',v=>{clave=v?.clave||'';pintaAvisos()});
+  pintaAvisos();
+}
+
+// ---- entrar y salir
+$('flog').onsubmit=async e=>{e.preventDefault();const er=$('lerr');er.hidden=true;$('lgo').disabled=true;
+  try{await D.entrar($('mail').value.trim(),$('pw').value);$('pw').value=''}
+  catch(x){er.hidden=false;er.textContent=x?.code==='auth/network-request-failed'?'No hay conexión. Prueba otra vez.':x?.code==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':
+    /credential|password|user|email/.test(x?.code||'')?'El correo o la contraseña no son correctos.':'No se ha podido entrar ('+(x?.code||'error')+').'}
+  $('lgo').disabled=false};
+$('lost').onclick=async()=>{const er=$('lerr'),m=$('mail').value.trim();er.hidden=false;
+  if(!m){er.textContent='Escribe arriba tu correo y vuelve a tocar el botón.';return}
+  try{await D.olvido(m);er.textContent='Si ese correo está dado de alta, te llegará un mensaje para cambiar la contraseña. Mira también en spam.'}
+  catch{er.textContent='No se ha podido enviar el correo. Prueba otra vez.'}};
+$('bye').onclick=async()=>{$('bye').disabled=true;try{await quitaAvisos()}catch{}await D.salir()};
+$('fnom').onsubmit=e=>{e.preventDefault();const n=$('nom').value.trim();if(!n||!me||me==='yo')return;D.coleccion('gente').doc(me).set({n});$('nom').blur();say('Nombre guardado')};
+
+// ---- traer los datos de la versión anterior
+$('impb').onclick=()=>$('imp').click();
+$('imp').onchange=async()=>{const f=$('imp').files[0];if(!f)return;const t=$('impt');
+  if(!ready){t.textContent='Espera a que cargue la hucha y prueba otra vez.';return}
+  try{const j=JSON.parse(await f.text());let n=0;if(!Array.isArray(j.monedas))throw 0;
+    for(const m of j.monedas)if(Number.isInteger(m.c)&&m.c>0&&m.c<366&&!got.has(m.c)){n++;save(m.c,{c:m.c,d:String(m.d),t:+m.t||0,u:me})}
+    t.textContent=n?'Añadidas '+n+' monedas.':'Esas monedas ya las tenías.'}
+  catch{t.textContent='Ese archivo no es válido. Tiene que ser hucha-datos.json.'}
+  $('imp').value=''};
+
+// ---- avisos
+let clave=null;
+const puede='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const reg=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(new Error('sin servicio')),4000))]);
+const bytes=b=>Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function idAviso(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.endpoint));
+  return me+'.'+[...new Uint8Array(h)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
+const guardaAviso=async s=>D.coleccion('avisos').doc(await idAviso(s)).set({u:me,s:JSON.stringify(s),t:Date.now()});
+const quiere=v=>{try{if(v===undefined)return localStorage.avisos==='1';localStorage.avisos=v?'1':'0'}catch{return false}};
+async function pintaAvisos(){
+  const t=$('avt'),on=$('avon'),off=$('avoff');on.hidden=off.hidden=true;
+  if(!puede){t.textContent=esIphone&&!enIcono?'Para recibir avisos, añade la hucha a la pantalla de inicio desde Safari y ábrela desde su icono.':'Este navegador no puede recibir avisos. En iPhone hace falta iOS 16.4 o posterior.';return}
+  if(Notification.permission==='denied'){t.textContent='Los avisos están bloqueados. Actívalos en Ajustes del iPhone, Notificaciones, Hucha.';return}
+  if(clave===null)return;
+  if(!clave){t.textContent='Falta poner en marcha los avisos en GitHub. Está en el último paso de la guía.';return}
+  let s=null;
+  try{s=await(await reg()).pushManager.getSubscription();
+    if(!s&&quiere()&&Notification.permission==='granted')s=await suscribe();
+    if(s&&s.endpoint!==pintaAvisos.ya){pintaAvisos.ya=s.endpoint;await guardaAviso(s)}}catch{}
+  t.textContent=s?'Activados. Te llegará un aviso sobre las 21:00 y otro sobre las 23:00, solo si ese día no has metido ninguna moneda.':'Recibe un aviso sobre las 21:00 y otro sobre las 23:00 si ese día no has metido ninguna moneda.';
+  on.hidden=!!s;off.hidden=!s;
+}
+const suscribe=async()=>(await reg()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(clave)});
+$('avon').onclick=async()=>{$('avon').disabled=true;
+  try{if(await Notification.requestPermission()==='granted'){await suscribe();quiere(true)}}
+  catch{say('No se han podido activar los avisos. Cierra la app, ábrela y prueba otra vez.')}
+  $('avon').disabled=false;pintaAvisos()};
+async function quitaAvisos(){
+  quiere(false);if(!puede)return;const s=await(await reg()).pushManager.getSubscription();if(!s)return;
+  const id=await idAviso(s);await s.unsubscribe();pintaAvisos.ya='';
+  await Promise.race([D.coleccion('avisos').doc(id).deleteYa(),new Promise(r=>setTimeout(r,3000))]);
+}
+$('avoff').onclick=async()=>{try{await quitaAvisos()}catch{}pintaAvisos()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function start(s){
+  if(s?.m)$('max').value=s.m;if(R[s?.tab])tab=s.tab;$('free').checked=!!s?.f;sug=s?.sug||0;all=!!s?.all;ed=s?.ed||'';if(s?.i){$('iname').value=s.i[0];$('icat').value=s.i[1];$('iprice').value=s.i[2]}
+  go(s?.v||0);draw();connect();
+}
+start({});
+}</script></body></html>
