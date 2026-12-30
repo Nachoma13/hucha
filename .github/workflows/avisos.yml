@@ -1,0 +1,33 @@
+name: Avisos de la hucha
+on:
+  schedule:
+    # Cada 10 minutos entre las 19 y las 23 UTC: cubre las 21:00 y las 23:00 de España en invierno y en verano.
+    - cron: '3-59/10 19-22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: avisos
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+        working-directory: avisos
+      - run: node enviar.mjs
+        working-directory: avisos
+        env:
+          CUENTA_FIREBASE: ${{ secrets.CUENTA_FIREBASE }}
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' && 'si' || 'no' }}
+      # GitHub apaga las tareas programadas tras 60 días sin cambios: esto deja un cambio vacío de vez en cuando.
+      - run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 3888000 ]; then
+            git config user.name hucha
+            git config user.email hucha@users.noreply.github.com
+            git commit --allow-empty -m "Mantener activos los avisos"
+            git push
+          fi
